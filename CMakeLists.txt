@@ -60,12 +60,18 @@ if(AVIRAH_BUILD_TESTS)
   add_executable(foundation-smoke-tests tests/unit/foundation_smoke.cpp)
   target_link_libraries(foundation-smoke-tests PRIVATE avirah_foundation)
   add_test(NAME foundation-smoke-tests COMMAND foundation-smoke-tests)
+
+  add_executable(foundation-primitives-tests tests/unit/foundation_primitives.cpp)
+  target_link_libraries(foundation-primitives-tests PRIVATE avirah_foundation)
+  add_test(NAME foundation-primitives-tests COMMAND foundation-primitives-tests)
 endif()
 
 include(CTest)
 if(BUILD_TESTING)
   set_tests_properties(architecture-dependency-rules foundation-smoke-tests
     PROPERTIES LABELS "p01;native")
+  set_tests_properties(foundation-primitives-tests
+    PROPERTIES LABELS "p02-a;native")
 endif()
 
 message(STATUS "Avirah ${PROJECT_VERSION} | C++${CMAKE_CXX_STANDARD} | ${CMAKE_SYSTEM_NAME}")
